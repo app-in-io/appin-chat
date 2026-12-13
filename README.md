@@ -90,7 +90,7 @@ composer install --no-dev
 ## CI/CD
 
 - **On PR / push to main** (`test.yml`): PHPUnit + Pint + PHPStan on PHP 8.1, 8.2, 8.3, 8.4.
-- **On GitHub Release** (`release.yml`): builds `appinio-chat.zip` with the tag version substituted into `appinio-chat.php` and `readme.txt`, attaches it to the release, uploads it to R2 at the stable public path `https://cdn.app-in.io/plugins/appinio-chat.zip`, and posts a Slack notification. Requires `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`, and `SLACK_WEBHOOK_URL` secrets.
+- **On GitHub Release** (`release.yml`): builds `appinio-chat.zip` with the tag version substituted into `appinio-chat.php` and `readme.txt`, attaches it to the release, uploads it to R2 at the stable public path `https://cdn.app-in.io/plugins/appinio-chat.zip`, and posts a Slack notification. Requires `R2_ENDPOINT` (the full S3 endpoint, e.g. `https://<account_id>.eu.r2.cloudflarestorage.com` for an EU-jurisdiction bucket), `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`, and `SLACK_WEBHOOK_URL` secrets.
 - **`deploy-wordpress-org.yml`** (temporarily disabled): would push the build to wordpress.org SVN (`trunk/` + `tags/X.Y.Z/`) and upload `.wordpress-org/` to SVN `assets/`. Disabled because the plugin is not yet approved on the wordpress.org directory; trigger is `workflow_dispatch` only. Re-enable by restoring the `release: [published]` trigger once approved (requires `WP_ORG_USERNAME` / `WP_ORG_PASSWORD`).
 
 ## Cutting a release

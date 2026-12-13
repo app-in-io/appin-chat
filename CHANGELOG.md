@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- **The R2 upload in `release.yml` reads its endpoint from the `R2_ENDPOINT` secret.** The workflow built it as `https://<R2_ACCOUNT_ID>.r2.cloudflarestorage.com`, which cannot reach a bucket in the EU jurisdiction (`<id>.eu.r2.cloudflarestorage.com`). The CDN bucket moves to an EU bucket in another Cloudflare account. Set the `R2_ENDPOINT` secret before the next release; `R2_ACCOUNT_ID` is no longer read. No plugin code changes.
+
 ## [1.5.1] - 2026-11-09
 
 ### Changed
