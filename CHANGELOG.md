@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Changed
+- **The R2 upload in `release.yml` reads its endpoint from the `R2_ENDPOINT` secret.** The workflow built it as `https://<R2_ACCOUNT_ID>.r2.cloudflarestorage.com`, which cannot reach a bucket in the EU jurisdiction (`<id>.eu.r2.cloudflarestorage.com`). The CDN bucket moves to an EU bucket in another Cloudflare account. Set the `R2_ENDPOINT` secret before the next release; `R2_ACCOUNT_ID` is no longer read. No plugin code changes.
 - **`Tested up to` bumped to WordPress 7.2, and the PHP 8.2 CI job no longer installs Pint.** CI only — nothing in the shipped plugin changes. WordPress 7.2 is out, and Plugin Check fails `outdated_tested_upto_header` on 7.1. The `test (8.2)` job failed at `composer install`: advisory PKSA-dsy9-9bhh-pkx6 covers every `laravel/pint` below 1.32.2, Composer refuses those versions when it resolves, and 1.32.2+ requires PHP 8.3. With no lock file, no Pint version installs on 8.2. The 8.2 job now removes Pint before the install and skips the style check. PHPUnit and PHPStan still run on 8.2, and Pint still runs on 8.3 and 8.4.
 
 ## [1.5.1] - 2026-11-09
