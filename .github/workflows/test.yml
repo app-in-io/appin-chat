@@ -26,6 +26,14 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      # Pint is dev tooling with no PHP 8.2 release left to install: advisory
+      # PKSA-dsy9-9bhh-pkx6 covers every version below 1.32.2, Composer refuses those
+      # when it resolves, and 1.32.2+ requires PHP 8.3. With no lock file, the 8.2 job
+      # drops Pint and keeps PHPUnit + PHPStan. Code style is checked on 8.3 and 8.4.
+      - name: Drop Pint on PHP 8.2
+        if: matrix.php == '8.2'
+        run: composer remove --dev laravel/pint --no-update --no-interaction
+
       # No vendor cache: composer.lock is gitignored, so there is nothing to key on
       # that actually pins the resolved dependency set. Keying on composer.json (bare
       # constraints) would restore a stale vendor/ under an unchanged key long after
@@ -40,6 +48,7 @@ jobs:
         run: vendor/bin/phpunit --colors=always
 
       - name: Run Pint (code style check)
+        if: matrix.php != '8.2'
         run: vendor/bin/pint --test
 
       - name: Run PHPStan (static analysis)
